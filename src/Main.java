@@ -8,6 +8,14 @@ public class Main {
         //to create scanner to read user input...
         Scanner sc = new Scanner(System.in);
 
+        //Create first medicine object
+        Medicine medicine1 = new Medicine("Paracetamol", 100, 25.50);
+
+        //show the info of our first med
+        medicine1.displayMedicine();
+
+
+
         //Save the users menu choice
         int choice;
 
