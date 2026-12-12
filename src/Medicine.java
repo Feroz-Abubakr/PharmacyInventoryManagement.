@@ -38,5 +38,29 @@ public class Medicine {
         System.out.println("Price: " + price);
     }
 
+    //Get med name
+    public String getName () {
+
+
+        //return the med name
+        return name;
+
+    }
+
+    //method to update med qty
+    public void setQuantity(int newQuantity) {
+
+        //save new qty
+        this.quantity = newQuantity;
+
+    }
+
+    //method to get med qty
+    public int getQuantity() {
+
+        //return current qty
+        return quantity;
+    }
+
 
 }

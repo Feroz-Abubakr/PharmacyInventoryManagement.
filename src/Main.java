@@ -1,5 +1,8 @@
 import java.util.Scanner;
 
+import java.util.ArrayList;
+
+
 public class Main {
 
 
@@ -11,8 +14,18 @@ public class Main {
         //Create first medicine object
         Medicine medicine1 = new Medicine("Paracetamol", 100, 25.50);
 
-        //show the info of our first med
-        medicine1.displayMedicine();
+
+        //To create a list to add many medicines...
+        ArrayList<Medicine> medicines = new ArrayList<>();
+
+        //Add my first medicine to list
+        medicines.add(medicine1);
+
+        //create my 2nd medicine obj
+        Medicine medicine2 = new Medicine("Parol", 50, 40.00);
+        //Add 2nd med to my list..
+        medicines.add(medicine2);
+
 
 
 
@@ -46,22 +59,194 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    System.out.println("Add Medicine selected");
+                    // ask user to enter med name
+                    System.out.print("Enter medicine name: ");
+
+                    // read med name.
+                    sc.nextLine();
+                    String name = sc.nextLine();
+
+                    //ask med qty
+                    System.out.println("Enter quantity: ");
+
+                    int quantity = sc.nextInt();
+
+                    //ask med price
+                    System.out.print("Enter price; ");
+                    double price = sc.nextDouble();
+
+                    //create a new md obj
+                    Medicine newMedicine = new Medicine(name, quantity, price);
+
+                    //add med to my list
+                    medicines.add(newMedicine);
+
+                    //confirm if med is added
+                    System.out.println("Medicine added successfully");
+
+
+
                     break;
 
                 case 2:
-                    System.out.println("View Medicines selected");
+                    //show all medicine saved in our list
+                    for (Medicine med : medicines) {
+
+                        // show each med info
+                        med.displayMedicine();
+                    }
                     break;
                 case 3:
-                    System.out.println("Search Medicine selected");
+                   //ask user to enter med name
+                    System.out.print("Enter medicine name to search: ");
+
+                    //deletes the previous enter key
+                    sc.nextLine();
+
+                    //read med name
+                    String searchName = sc.nextLine();
+
+
+                    //at first assume med not found
+                    boolean found = false;
+
+                    //check med in my list
+                    for (Medicine med : medicines) {
+
+                        //compare med names
+                        if (med.getName().equalsIgnoreCase(searchName)) {
+
+                            //show med info
+                            med.displayMedicine();
+
+                            //med is found
+                            found = true;
+
+                        }
+
+
+                    }
+                    //show message if med not found
+                    if (!found) {
+                        System.out.println("Medicine not found");
+                    }
                     break;
                 case 4:
-                    System.out.println("Update Stock selected");
+                    //ask user which med to update
+                    System.out.print("Enter medicine name: ");
+
+                    //cealr previous enter key
+
+                    sc.nextLine();
+
+                    //read ed name
+                    String updateName = sc.nextLine();
+
+                    //ask for new qty
+                    System.out.print("Enter new quantity: ");
+
+                    int newQuantity = sc.nextInt();
+
+                    //check if qty is correct
+                    if (newQuantity < 0) {
+                        System.out.println("Quantity cannot be negative.");
+
+                        break;
+
+                    }
+
+                    //suppose medicine is not found
+                    boolean updated = false;
+
+                    //seach med in my list
+                    for (Medicine med : medicines) {
+
+                        //compare med names
+                        if (med.getName().equalsIgnoreCase(updateName)) {
+
+                            //update med qty
+                            med.setQuantity(newQuantity);
+
+                            //confirm update
+                            System.out.println("Stock updated successfully");
+
+                            updated = true;
+
+                            break;
+
+                        }
+                    }
+
+                    //show message if med is missing
+                    if (!updated) {
+                        System.out.println("Medicine not found");
+
+                    }
+
                     break;
 
+
+
+
                 case 5:
-                    System.out.println("Stock Planner selected");
+                    //ask which med to check
+                    System.out.print("Enter medicine name: ");
+
+
+                    //clear previous enter key
+                    sc.nextLine();
+
+                    //read med name
+                    String plannerName = sc.nextLine();
+
+                    //suppose med is not found
+                    boolean plannerFound = false;
+
+                    //seach med in my list
+                    for (Medicine med : medicines) {
+
+                        if (med.getName().equalsIgnoreCase(plannerName)) {
+                            plannerFound = true;
+
+                            //how many unit sold weekly
+                            System.out.print("Enter expected weekly sales: ");
+                            int weeklySales = sc.nextInt();
+
+                            //check weekly sales
+                            if (weeklySales <=0) {
+                                System.out.println("Weekly sales should be bigger than zero.");
+
+                            } else {
+
+                                //calculate how many weeks stock will last
+                                double weeksleft = (double) med.getQuantity() / weeklySales;
+
+                                //calcualte how much to buy for 4 weeks...
+                                int toBuy = (weeklySales * 4) - med.getQuantity();
+
+                                //dont suggest a negative purchase
+                                if (toBuy <0) {
+                                    toBuy = 0;
+
+                                }
+                                //show results
+                                System.out.printf("Stock will last: %.1f weeks%n",  weeksleft);
+                                System.out.println("Suggested purchase: " + toBuy + " units");
+
+                            }
+                            break;
+                        }
+                    }
+
+                    //show message if med is missing
+                    if (!plannerFound) {
+                        System.out.println("Medicine not found");
+                    }
+
                     break;
+
+
+
                 case 0:
                     System.out.println("Exiting program");
                     break;
