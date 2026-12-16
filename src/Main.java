@@ -2,6 +2,19 @@ import java.util.Scanner;
 
 import java.util.ArrayList;
 
+//used to write info into file
+import java.io.FileWriter;
+
+//used to handle file errors
+import java.io.IOException;
+
+//used to read info from a file
+import java.io.FileReader;
+
+//used to read a file line by line
+import java.io.BufferedReader;
+
+
 
 public class Main {
 
@@ -26,7 +39,37 @@ public class Main {
         //Add 2nd med to my list..
         medicines.add(medicine2);
 
+        //create a prescription medi
+        Medicine medicine3 = new PrescriptionMedicine("Omez", 30, 75.00);
 
+        //add prescription med to my list
+        medicines.add(medicine3);
+
+        //create a thread to check Omez stock
+        StockCheckThread stockThread = new StockCheckThread(medicine3);
+
+        //start thread
+        stockThread.start();
+
+
+        //reads medicine from my saved file
+        try (BufferedReader reader = new BufferedReader(new FileReader("medicines.txt"))) {
+
+            //save one line from file.
+            String line;
+
+            //read file line by line
+            while ((line = reader.readLine()) != null) {
+
+                //show each saved line
+                System.out.println("File data: " + line);
+            }
+
+        } catch (IOException e) {
+
+            //show message if file can't be read
+            System.out.println("Could not read medicine file: " + e.getMessage());
+        }
 
 
         //Save the users menu choice
@@ -94,6 +137,9 @@ public class Main {
 
                         // show each med info
                         med.displayMedicine();
+
+                        //check med stock
+                        med.checkStock();
                     }
                     break;
                 case 3:
@@ -119,6 +165,9 @@ public class Main {
                             //show med info
                             med.displayMedicine();
 
+                            //check med stock using my interface
+                            med.checkStock();
+
                             //med is found
                             found = true;
 
@@ -140,7 +189,7 @@ public class Main {
                     sc.nextLine();
 
                     //read ed name
-                    String updateName = sc.nextLine();
+                    String updateName = sc.nextLine().trim();
 
                     //ask for new qty
                     System.out.print("Enter new quantity: ");
@@ -261,6 +310,39 @@ public class Main {
         } while (choice != 0);
         //close the scanner
 
+    //save med when user exits
+    try (FileWriter writer = new FileWriter("medicines.txt")) {
+
+        //go through all medicines...
+        for (Medicine med : medicines) {
+
+          //suppose it is a normal med
+            String type = "Normal";
+
+            //check if it is a prescription med
+            if (med instanceof PrescriptionMedicine) {
+
+                type = "Prescription";
+
+            }
+
+            //save med name, type, qty and price
+            writer.write(type + "," +
+                    med.getName() + "," +
+                    med.getQuantity() + "," +
+                    med.getPrice() + "\n");
+
+        }
+
+        System.out.println("Medicines saved successfully");
+
+    } catch (IOException e) {
+
+        //show an error if saving fails
+        System.out.println("Error saving medicines: " + e.getMessage());
+    }
+
         sc.close();
     }
+
 }

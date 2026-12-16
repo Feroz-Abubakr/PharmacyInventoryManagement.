@@ -1,0 +1,4 @@
+Normal,Paracetamol,100,25.5
+Normal,Parol,50,40.0
+Prescription,Omez,30,75.0
+Normal,Crocin,40,35.0

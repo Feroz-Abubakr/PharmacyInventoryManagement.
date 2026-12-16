@@ -1,4 +1,4 @@
-public class Medicine {
+public class Medicine extends InventoryItem implements StockAlert {
 
 
     //Saves medicine name.
@@ -60,6 +60,32 @@ public class Medicine {
 
         //return current qty
         return quantity;
+
+        }
+    //method to get med price
+    public double getPrice() {
+
+        //return med price
+        return price;
+
+
+
+
+
+    }
+
+    //check if med stock is low
+    @Override
+    public void checkStock() {
+
+        //check if qty is below 10
+        if (quantity < 10) {
+
+            System.out.println("Low stock warning");
+
+        } else {
+            System.out.println("Stock is sufficient");
+        }
     }
 
 
